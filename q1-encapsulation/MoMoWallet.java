@@ -51,4 +51,25 @@ public class MoMoWallet {
         transactionCount++;
         return true;
     }
+
+    public boolean transfer(MoMoWallet to, double amount, String pin) {
+        if (to == null || to == this) {
+            return false;   // no receiver, or sending to yourself
+        }
+        if (!withdraw(amount, pin)) {
+            return false;   // withdraw did all the other checks
+        }
+        return to.deposit(amount);
+    }
+
+    public boolean changePin(String oldPin, String newPin) {
+        if (!pin.equals(oldPin)) {
+            return false;   // old PIN is wrong
+        }
+        if (newPin == null || !newPin.matches("\\d{4}")) {
+            return false;   // new PIN is not 4 digits
+        }
+        pin = newPin;
+        return true;
+    }
 }
