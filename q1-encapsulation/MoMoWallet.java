@@ -72,4 +72,30 @@ public class MoMoWallet {
         pin = newPin;
         return true;
     }
+
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public int getTransactionCount() {
+        return transactionCount;
+    }
+
+    public String getMaskedPhone() {
+        // first 3 digits + **** + last 3 digits
+        return phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s (%s): GHS %.2f", ownerName, getMaskedPhone(), balance);
+    }
 }
