@@ -36,10 +36,6 @@ Answer:
 
 There is no setBalance() because the balance should only change through deposit, withdraw and transfer, which check the rules. There is no getPin() because the PIN is secret. If balance were public, any code could change it without a PIN, ignore the daily limit or even make it negative.
 
-## Use of AI
-
-I used Claude (an AI tool) to guide me through this assignment.
-
 ## Question 2: Inheritance
 
 How to run:
@@ -120,3 +116,46 @@ Compile-time polymorphism is shown by the two overloaded calculateBonus methods 
 Run-time polymorphism is shown by the subclasses overriding calculatePay() and getRole().
 
 Each employee prints the correct role, although the array is Employee[], because Java looks at the actual object at run time to decide which method to run.
+
+## Question 4: Abstraction
+
+How to run:
+
+```
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+Output:
+
+```
+SMS to 0241234567: Lectures start on Monday. (GHS 0.05)
+SMS to 0559876543: Reminder. Reminder. Reminder. ... (GHS 0.10)
+Email to ama@st.ug.edu.gh: Your results are now available... (GHS 0.00)
+Push to tok_abc12345: Class moved to JQB 09. (GHS 0.00)
+FAILED: invalid SMS recipient: 12345
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-15 09:00
+SMS to 0559876543 scheduled for 2027-01-15 09:00
+Email to ama@st.ug.edu.gh scheduled for 2027-01-15 09:00
+```
+
+Compiler error from new Notification(...):
+
+```
+NotificationTest.java:4: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0241234567", "Hi");
+                         ^
+1 error
+```
+
+Explanation:
+
+Notification is abstract, so it cannot be created directly. Some of its methods have no body, and only the subclasses provide them.
+
+Notification is an abstract class because all notifications share fields, a constructor and the send() method. Schedulable is an interface because it is an extra ability that only SMS and email have.
+
+## Use of AI
+
+I used Claude (an AI tool) to guide me through this assignment.
