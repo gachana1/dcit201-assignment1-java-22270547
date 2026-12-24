@@ -86,3 +86,37 @@ Taxi.java:24: error: getRegistrationNumber() in Taxi cannot override getRegistra
 Explanation:
 
 The compiler refused because getRegistrationNumber() is declared final in Vehicle. A final method cannot be overridden, so no subclass can change how a registration number is reported.
+
+## Question 3: Polymorphism
+
+How to run:
+
+```
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+Output:
+
+```
+E001 | Akosua Owusu | Salaried | GHS 4000.00
+E002 | Yaw Darko | Hourly | GHS 3500.00
+E003 | Efua Sam | Commission | GHS 2500.00
+E004 | Kwame Asare | Intern | GHS 1200.00
+Total payroll: GHS 11200.00
+Default bonus: GHS 400.00
+15% bonus: GHS 600.00
+Akosua Owusu is on a fixed amount
+Yaw Darko worked 170.0 hours
+Efua Sam sold GHS 20000.00
+Kwame Asare is on a fixed amount
+```
+
+Answer:
+
+Compile-time polymorphism is shown by the two overloaded calculateBonus methods in Payroll. The compiler picks one based on the arguments.
+
+Run-time polymorphism is shown by the subclasses overriding calculatePay() and getRole().
+
+Each employee prints the correct role, although the array is Employee[], because Java looks at the actual object at run time to decide which method to run.
